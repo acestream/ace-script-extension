@@ -127,17 +127,17 @@ export default defineConfig({
           from: `${src}/manifest.json`,
           to: `${dist}/ext`,
           // 将manifest.json内版本号替换为package.json中版本号
-          transform(content: Buffer) {
-            const manifest = JSON.parse(content.toString());
-            if (isDev || isBeta) {
-              manifest.name = "__MSG_scriptcat_beta__";
-              // manifest.content_security_policy = "script-src 'self' https://cdn.crowdin.com; object-src 'self'";
-            }
-            return JSON.stringify(manifest);
-          },
+          // transform(content: Buffer) {
+          //   const manifest = JSON.parse(content.toString());
+          //   if (isDev || isBeta) {
+          //     manifest.name = "__MSG_scriptcat_beta__";
+          //     // manifest.content_security_policy = "script-src 'self' https://cdn.crowdin.com; object-src 'self'";
+          //   }
+          //   return JSON.stringify(manifest);
+          // },
         },
         {
-          from: `${assets}/logo${isDev || isBeta ? "-beta" : ""}.png`,
+          from: `${assets}/logo.png`,
           to: `${dist}/ext/assets/logo.png`,
         },
         { from: `${assets}/logo`, to: `${dist}/ext/assets/logo` },
