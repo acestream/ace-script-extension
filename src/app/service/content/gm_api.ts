@@ -1179,6 +1179,43 @@ export default class GMApi extends GM_Base {
   ["window.focus"]() {
     return this.sendMessage("window.focus", []);
   }
+
+  // Ace Script functions start
+  @GMContext.API()
+  public async AWE_engineStatus(callback: Function | undefined): Promise<any> {
+    const promise = this.sendMessage("AWE_engineStatus", []);
+    if(callback) {
+      console.log(`qqq: get engine status: await`);
+      callback(await promise);
+    } else {
+      console.log(`qqq: get engine status: return promise`);
+      return promise;
+    }
+  }
+
+  @GMContext.API()
+  AWE_getLocale() {
+    //TODO: implement
+    return ''
+  }
+
+  @GMContext.API()
+  AWE_getAvailablePlayers() {
+    //TODO: implement
+    return []
+  }
+
+  @GMContext.API()
+  AWE_openInPlayer() {
+    //TODO: implement
+  }
+
+  @GMContext.API()
+  AWE_registerContextMenuCommand() {
+    //TODO: implement
+  }
+
+  // Ace Script functions end
 }
 
 // 從 GM_Base 對象中解構出 createGMBase 函数並導出（可供其他模塊使用）

@@ -1096,6 +1096,18 @@ export default class GMApi {
     });
   }
 
+  @PermissionVerify.API()
+  AWE_engineStatus() {
+    //TODO: implement
+    return new Promise((resolve) => {
+      const payload = {
+        status: 'test',
+      }
+      console.log(`send engine status`, payload)
+      resolve(payload)
+    })
+  }
+
   handlerNotification() {
     const send = async (
       event: NotificationMessageOption["event"],
