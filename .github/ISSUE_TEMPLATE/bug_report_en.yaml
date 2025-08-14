@@ -34,7 +34,7 @@ body:
     attributes:
       value: "### Environment Information"
   - type: input
-    id: scriptcat-version
+    id: ext-version
     attributes:
       label: ScriptCat Version
       description: You can view it by clicking on the ScriptCat popup window. If possible, please use the latest version as your issue may have already been resolved

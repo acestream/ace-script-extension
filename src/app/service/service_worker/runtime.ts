@@ -104,7 +104,7 @@ export class RuntimeService {
           });
           // 打开页面
           chrome.tabs.create({
-            url: `${DocumentationSite}${localePath}/docs/use/open-dev/`,
+            url: `${DocumentationSite}${localePath}/how-to-enable`,
           });
         }
       });

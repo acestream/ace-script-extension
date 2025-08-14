@@ -34,7 +34,7 @@ body:
     attributes:
       value: "### 环境信息"
   - type: input
-    id: scriptcat-version
+    id: ext-version
     attributes:
       label: 脚本猫版本
       description: 你可以点击脚本猫的弹出窗口进行查看，可以的话最好使用最新版本，也许你的问题已经解决了
