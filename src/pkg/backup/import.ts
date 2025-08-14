@@ -78,14 +78,16 @@ export default class BackupImport {
       return true;
     });
 
-    // 先处理*.user.js文件
+    // 先处理*.user.js和*.acestream.js文件
     files = await this.dealFile(files, async (file) => {
       const { name } = file;
-      if (!name.endsWith(".user.js")) {
+      if (!name.endsWith(".user.js") && !name.endsWith(".acestream.js")) {
         return false;
       }
       // 遍历与脚本同名的文件
-      const key = name.substring(0, name.length - 8);
+      const key = name.endsWith(".user.js") 
+        ? name.substring(0, name.length - 8)
+        : name.substring(0, name.length - 13);
       const backupData = {
         code: <string>await this.getFileContent(file, false),
         storage: { data: {}, ts: 0 },
@@ -134,10 +136,13 @@ export default class BackupImport {
     files = await this.dealFile(files, async (file) => {
       const { name } = file;
       const userJsIndex = name.indexOf(".user.js-");
-      if (userJsIndex === -1) {
+      const acestreamJsIndex = name.indexOf(".acestream.js-");
+      if (userJsIndex === -1 && acestreamJsIndex === -1) {
         return false;
       }
-      const key = name.substring(0, userJsIndex);
+      const key = userJsIndex !== -1 
+        ? name.substring(0, userJsIndex)
+        : name.substring(0, acestreamJsIndex);
       let type: "resources" | "requires" | "requiresCss" | "" = "";
       if (!name.endsWith(".resources.json")) {
         if (!name.endsWith(".requires.json")) {

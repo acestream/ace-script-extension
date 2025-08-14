@@ -128,7 +128,7 @@ export class ScriptService {
               },
             },
             condition: {
-              regexFilter: "^([^#]+?)\\.user(\\.bg|\\.sub)?\\.js((\\?).*|$)",
+              regexFilter: "^([^#]+?)\\.(user|acestream)(\\.bg|\\.sub)?\\.js((\\?).*|$)",
               resourceTypes: [chrome.declarativeNetRequest.ResourceType.MAIN_FRAME],
               requestMethods: ["get" as chrome.declarativeNetRequest.RequestMethod],
               excludedResponseHeaders: [

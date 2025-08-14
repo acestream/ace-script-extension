@@ -358,6 +358,14 @@ export class SynchronizeService {
           uuidMap.set(uuid, files);
         }
         files.script = file;
+      } else if (file.name.endsWith(".acestream.js")) {
+        const uuid = file.name.substring(0, file.name.length - 13);
+        let files = uuidMap.get(uuid);
+        if (!files) {
+          files = {};
+          uuidMap.set(uuid, files);
+        }
+        files.script = file;
       } else if (file.name.endsWith(".meta.json")) {
         const uuid = file.name.substring(0, file.name.length - 10);
         let files = uuidMap.get(uuid);
