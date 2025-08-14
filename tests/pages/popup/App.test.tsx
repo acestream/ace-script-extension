@@ -146,7 +146,7 @@ describe("Popup App Component", () => {
 
     await waitFor(() => {
       // 检查是否有ScriptCat标题
-      expect(screen.getByText("ScriptCat")).toBeInTheDocument();
+      expect(screen.getByText("Ace Script")).toBeInTheDocument();
     });
   });
 
@@ -203,7 +203,7 @@ describe("Popup App Component", () => {
     // 验证UI渲染正常，说明组件初始化成功
     await waitFor(
       () => {
-        expect(screen.getByText("ScriptCat")).toBeInTheDocument();
+        expect(screen.getByText("Ace Script")).toBeInTheDocument();
         expect(screen.getByText("current_page_scripts")).toBeInTheDocument();
         expect(screen.getByText("enabled_background_scripts")).toBeInTheDocument();
         expect(screen.getByText("v" + ExtVersion)).toBeInTheDocument();

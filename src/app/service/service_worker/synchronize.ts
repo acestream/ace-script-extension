@@ -273,8 +273,8 @@ export class SynchronizeService {
     // 然后创建云端文件系统
     let cloudFs = await FileSystemFactory.create(type, params);
     try {
-      await cloudFs.createDir("ScriptCat");
-      cloudFs = await cloudFs.openDir("ScriptCat");
+      await cloudFs.createDir("AceScript");
+      cloudFs = await cloudFs.openDir("AceScript");
       // 云端文件系统写入文件
       const file = await cloudFs.create(`scriptcat-backup-${dayFormat(new Date(), "YYYY-MM-DDTHH-mm-ss")}.zip`);
       await file.write(
@@ -300,8 +300,8 @@ export class SynchronizeService {
     try {
       fs = await FileSystemFactory.create(config.filesystem, config.params[config.filesystem]);
       // 创建base目录
-      await FileSystemFactory.mkdirAll(fs, "ScriptCat/sync");
-      fs = await fs.openDir("ScriptCat/sync");
+      await FileSystemFactory.mkdirAll(fs, "AceScript/sync");
+      fs = await fs.openDir("AceScript/sync");
     } catch (e: any) {
       this.logger.error("create filesystem error", Logger.E(e), {
         type: config.filesystem,

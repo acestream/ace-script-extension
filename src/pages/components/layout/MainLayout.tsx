@@ -209,9 +209,9 @@ const MainLayout: React.FC<{
             />
           </Modal>
           <div className="flex row items-center">
-            <img style={{ height: "40px" }} src="/assets/logo.png" alt="ScriptCat" />
+            <img style={{ height: "40px" }} src="/assets/logo.png" alt="Ace Script" />
             <Typography.Title heading={4} className="!m-0">
-              ScriptCat
+              Ace Script
             </Typography.Title>
           </div>
           <Space size="small" className="action-tools">

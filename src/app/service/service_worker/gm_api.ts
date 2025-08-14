@@ -359,7 +359,7 @@ export default class GMApi {
       return { action: "error", data: { code: 2, error: "file storage is error" } };
     }
     let fs: FileSystem;
-    const baseDir = `ScriptCat/app/${details.baseDir ? details.baseDir : request.script.uuid}`;
+    const baseDir = `AceScript/app/${details.baseDir ? details.baseDir : request.script.uuid}`;
     try {
       fs = await FileSystemFactory.create(fsConfig.filesystem, fsConfig.params[fsConfig.filesystem]);
       await FileSystemFactory.mkdirAll(fs, baseDir);
@@ -881,7 +881,7 @@ export default class GMApi {
     const details: GMTypes.NotificationDetails = request.params[0];
     const notificationId: string | undefined = request.params[1];
     const options: chrome.notifications.NotificationCreateOptions = {
-      title: details.title || "ScriptCat",
+      title: details.title || "Ace Script",
       message: details.text || "无消息内容",
       iconUrl: details.image || getIcon(request.script) || chrome.runtime.getURL("assets/logo.png"),
       type: isFirefox() || details.progress === undefined ? "basic" : "progress",

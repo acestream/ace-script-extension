@@ -89,7 +89,7 @@ const GMApiSetting: React.FC = () => {
                   onClick={async () => {
                     try {
                       let fs = await FileSystemFactory.create(fileSystemType, fileSystemParams);
-                      fs = await fs.openDir("ScriptCat/app");
+                      fs = await fs.openDir("AceScript/app");
                       window.open(await fs.getDirUrl(), "_black");
                     } catch (e) {
                       Message.error(`${t("account_validation_failed")}: ${e}`);

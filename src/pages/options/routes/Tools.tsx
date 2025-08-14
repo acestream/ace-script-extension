@@ -155,7 +155,7 @@ function Tools() {
                   setLoading((prev) => ({ ...prev, cloud: true }));
                   try {
                     let fs = await FileSystemFactory.create(fileSystemType, fileSystemParams);
-                    fs = await fs.openDir("ScriptCat");
+                    fs = await fs.openDir("AceScript");
                     let list = await fs.list();
                     list.sort((a, b) => b.updatetime - a.updatetime);
                     // Filter non-zip files
@@ -188,7 +188,7 @@ function Tools() {
                   onClick={async () => {
                     let fs = await FileSystemFactory.create(fileSystemType, fileSystemParams);
                     try {
-                      fs = await fs.openDir("ScriptCat");
+                      fs = await fs.openDir("AceScript");
                       const url = await fs.getDirUrl();
                       if (url) {
                         window.open(url, "_black");
@@ -226,7 +226,7 @@ function Tools() {
                         let file: FileReader;
                         let data: Blob;
                         try {
-                          fs = await fs.openDir("ScriptCat");
+                          fs = await fs.openDir("AceScript");
                           file = await fs.open(item);
                           data = (await file.read("blob")) as Blob;
                         } catch (e) {
@@ -256,7 +256,7 @@ function Tools() {
                           onOk: async () => {
                             let fs = await FileSystemFactory.create(fileSystemType, fileSystemParams);
                             try {
-                              fs = await fs.openDir("ScriptCat");
+                              fs = await fs.openDir("AceScript");
                               await fs.delete(item.name);
                               setBackupFileList(backupFileList.filter((i) => i.name !== item.name));
                               Message.success(t("delete_success")!);
