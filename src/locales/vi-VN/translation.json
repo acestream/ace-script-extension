@@ -357,7 +357,7 @@
   "expand": "Mở Rộng",
   "menu_expand_num_before": "Mục Menu Hơn",
   "menu_expand_num_after": "Tự Ẩn.",
-  "ext_update_notification": "Tiện ích ScriptCat đã được cập nhật",
+  "ext_update_notification": "Tiện ích Ace Script đã được cập nhật",
   "ext_update_notification_desc": "Phiên bản hiện tại: {{version}}, chi tiết vui lòng xem nhật ký cập nhật",
   "watch_file_description": "Theo dõi thay đổi tệp, tự động cập nhật script, khi sử dụng hãy đảm bảo đường dẫn tệp script không thay đổi và không thể đóng trang",
   "watch_file": "Theo dõi tệp",
