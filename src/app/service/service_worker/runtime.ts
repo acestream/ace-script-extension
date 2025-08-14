@@ -25,7 +25,7 @@ import Logger from "@App/app/logger/logger";
 import { getMetadataStr, getUserConfigStr } from "@App/pkg/utils/utils";
 import type { GMInfoEnv } from "../content/types";
 import { localePath } from "@App/locales/locales";
-import { DocumentationSite } from "@App/app/const";
+import { DocumentationSite, ExtVersion } from "@App/app/const";
 import { CACHE_KEY_REGISTRY_SCRIPT } from "@App/app/cache_key";
 
 export class RuntimeService {
@@ -545,6 +545,7 @@ export class RuntimeService {
         sandboxMode: "raw",
         isIncognito: chrome.extension?.inIncognitoContext ?? undefined,
         userAgentData: this.userAgentData ?? undefined,
+        extensionVersion: ExtVersion,
       } as GMInfoEnv,
     };
   }

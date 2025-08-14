@@ -36,4 +36,5 @@ export interface GMInfoEnv {
   userAgentData: typeof GM_info.userAgentData;
   sandboxMode: typeof GM_info.sandboxMode;
   isIncognito: typeof GM_info.isIncognito;
+  extensionVersion?: string;
 }
