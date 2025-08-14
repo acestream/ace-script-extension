@@ -161,7 +161,7 @@ function App() {
         case "report_issue": {
           const browserInfo = `${navigator.userAgent}`;
           const issueUrl =
-            `https://github.com/scriptscat/scriptcat/issues/new?` +
+            `https://github.com/acestream/ace-script-extension/issues/new?` +
             `template=bug_report${isChineseUser() ? "" : "_en"}.yaml&scriptcat-version=${ExtVersion}&` +
             `browser-version=${encodeURIComponent(browserInfo)}`;
           window.open(issueUrl, "_blank");
@@ -313,7 +313,7 @@ function App() {
                       <RiMessage2Line style={iconStyle} />
                       {t("community")}
                     </Menu.Item>
-                    <Menu.Item key="https://github.com/scriptscat/scriptcat">
+                    <Menu.Item key="https://github.com/acestream/ace-script-extension">
                       <IconGithub style={iconStyle} />
                       GitHub
                     </Menu.Item>
@@ -361,7 +361,7 @@ function App() {
           {semver.lt(ExtVersion, checkUpdate.version) && (
             <span
               onClick={() => {
-                window.open(`https://github.com/scriptscat/scriptcat/releases/tag/v${checkUpdate.version}`);
+                window.open(`https://github.com/acestream/ace-script-extension/releases/tag/v${checkUpdate.version}`);
               }}
               className="text-[10px] font-500 cursor-pointer underline text-blue-500 underline-offset-2"
             >

@@ -113,7 +113,7 @@ const Sider: React.FC = () => {
                   </a>
                 </Menu.Item>
                 <Menu.Item key="scriptcat/userscript">
-                  <a href="https://scriptcat.org/search" target="_blank" rel="noreferrer">
+                  <a href="https://awe.acestream.me/" target="_blank" rel="noreferrer">
                     <IconLink /> {t("script_gallery")}
                   </a>
                 </Menu.Item>
@@ -123,7 +123,7 @@ const Sider: React.FC = () => {
                   </a>
                 </Menu.Item>
                 <Menu.Item key="GitHub">
-                  <a href="https://github.com/scriptscat/scriptcat" target="_blank" rel="noreferrer">
+                  <a href="https://github.com/acestream/ace-script-extension" target="_blank" rel="noreferrer">
                     <IconGithub /> GitHub
                   </a>
                 </Menu.Item>

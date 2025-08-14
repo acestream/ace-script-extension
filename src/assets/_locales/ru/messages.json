@@ -3,10 +3,10 @@
     "message": "i18n"
   },
   "scriptcat": {
-    "message": "ScriptCat"
+    "message": "Ace Script"
   },
   "scriptcat_beta": {
-    "message": "ScriptCat Beta"
+    "message": "Ace Script Beta"
   },
   "scriptcat_description": {
     "message": "Всё можно автоматизировать скриптами, позволяя вашему браузеру делать больше!"
