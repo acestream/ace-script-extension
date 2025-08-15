@@ -295,6 +295,11 @@ async function migrateFromOldWebextensionStorage() {
         if (resList.length) scMeta.resource = resList;
       }
 
+      // Ensure @connect exists (default to wildcard)
+      if (!Array.isArray(scMeta.connect) || scMeta.connect.length === 0) {
+        scMeta.connect = ["*"];
+      }
+
       const selfMetadata: { [key: string]: any } = {};
       if (Array.isArray(custom.exclude) && custom.exclude.length) selfMetadata.exclude = custom.exclude;
       if (Array.isArray(custom.include) && custom.include.length) selfMetadata.include = custom.include;
