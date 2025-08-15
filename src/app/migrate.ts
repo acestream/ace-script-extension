@@ -9,6 +9,7 @@ import { ValueDAO } from "./repo/value";
 import type { Permission } from "./repo/permission";
 import { PermissionDAO } from "./repo/permission";
 import { DocumentationSite } from "./const";
+import { v4 as uuidv4 } from "uuid";
 
 // 迁移数据到chrome.storage
 export function migrateToChromeStorage() {
@@ -202,6 +203,165 @@ export function migrateToChromeStorage() {
   }, 200);
 }
 
+// 从旧版 webextension 存储结构迁移（storage.local: scr:/code:/val: 前缀）
+async function migrateFromOldWebextensionStorage() {
+  console.log(`qqq:migrate`)
+  const markerKey = "__migrated_from_old_webextension__";
+  const getAll = () =>
+    new Promise<{ [key: string]: any }>((resolve) => {
+      chrome.storage.local.get(null, (res) => {
+        resolve(res || {});
+      });
+    });
+  const setMany = (obj: { [key: string]: any }) =>
+    new Promise<void>((resolve) => {
+      chrome.storage.local.set(obj, () => resolve());
+    });
+
+  try {
+    const all = await getAll();
+    if (all[markerKey]) {
+      console.log(`qqq:migrate: got marker, exit`)
+      return;
+    }
+
+    const hasNewScripts = Object.keys(all).some((k) => k.startsWith("script:"));
+    if (hasNewScripts) {
+      console.log(`qqq:migrate: has new scripts, set marker and exit`)
+      await setMany({ [markerKey]: true });
+      return;
+    }
+    
+    const oldScriptKeys = Object.keys(all).filter((k) => k.startsWith("scr:"));
+    if (oldScriptKeys.length === 0) {
+      console.log(`qqq:migrate: no old scripts, set marker and exit`)
+      await setMany({ [markerKey]: true });
+      return;
+    }
+
+    const scriptDAO = new ScriptDAO();
+    scriptDAO.enableCache(); // ensures _save updates global cache
+    const scriptCodeDAO = new ScriptCodeDAO();
+    // scriptDAO.enableCache() already enables its scriptCodeDAO internally, but this is safe.
+    scriptCodeDAO.enableCache();
+
+    const valueDAO = new ValueDAO();
+    valueDAO.enableCache(); // keep value cache in sync too
+
+    console.log(`qqq:migrate: processing ${oldScriptKeys.length} old scripts`)
+
+    for (const scrKey of oldScriptKeys) {
+      const old: any = all[scrKey];
+      if (!old || typeof old !== "object") continue;
+      
+      if (old.config?.removed === 1) continue;
+
+      const meta = old.meta || {};
+      const custom = old.custom || {};
+      const props = old.props || {};
+
+      const name: string = custom.name || meta.name || "";
+      if (!name) continue;
+      const namespace: string = meta.namespace || "";
+      const version: string = meta.version || "0.0.0";
+      const uuid: string = props.uuid || uuidv4();
+      const enabled: boolean = old.config?.enabled === 1;
+      const originUrl: string =
+        custom.lastInstallURL || meta.downloadURL || custom.downloadURL || meta.updateURL || custom.updateURL || "";
+      let originDomain: string | undefined = undefined;
+      try {
+        if (originUrl) originDomain = new URL(originUrl).hostname;
+      } catch {}
+
+      const scMeta: { [key: string]: string[] } = {};
+      scMeta.name = [name];
+      scMeta.namespace = [namespace];
+      if (version) scMeta.version = [version];
+      if (Array.isArray(meta.include) && meta.include.length) scMeta.include = meta.include;
+      if (Array.isArray(meta.match) && meta.match.length) scMeta.match = meta.match;
+      if (Array.isArray(meta.exclude) && meta.exclude.length) scMeta.exclude = meta.exclude;
+      if (Array.isArray(meta.grant) && meta.grant.length) scMeta.grant = meta.grant;
+      if (Array.isArray(meta.require) && meta.require.length) scMeta.require = meta.require;
+      if (meta.runAt) scMeta["run-at"] = [meta.runAt];
+      if (meta.noframes) scMeta.noframes = ["true"];
+      if (meta.downloadURL) scMeta.downloadurl = [meta.downloadURL];
+      if (meta.updateURL) scMeta.updateurl = [meta.updateURL];
+      if (meta.resources && typeof meta.resources === "object") {
+        const resList: string[] = [];
+        for (const key of Object.keys(meta.resources)) {
+          const url = meta.resources[key];
+          if (url) resList.push(`${key} ${url}`);
+        }
+        if (resList.length) scMeta.resource = resList;
+      }
+
+      const selfMetadata: { [key: string]: any } = {};
+      if (Array.isArray(custom.exclude) && custom.exclude.length) selfMetadata.exclude = custom.exclude;
+      if (Array.isArray(custom.include) && custom.include.length) selfMetadata.include = custom.include;
+      if (Array.isArray(custom.match) && custom.match.length) selfMetadata.match = custom.match;
+
+      const script: Script = {
+        uuid,
+        name,
+        namespace,
+        author: meta.author,
+        originDomain,
+        origin: originUrl,
+        checkUpdate: true,
+        checkUpdateUrl: (scMeta.updateurl && scMeta.updateurl[0]) || originUrl,
+        downloadUrl: (scMeta.downloadurl && scMeta.downloadurl[0]) || originUrl,
+        metadata: scMeta,
+        selfMetadata,
+        subscribeUrl: undefined,
+        config: undefined,
+        type: 1,
+        status: enabled ? 1 : 2,
+        sort: typeof props.position === "number" ? props.position : 0,
+        runStatus: "complete",
+        error: undefined,
+        createtime: typeof props.lastModified === "number" ? props.lastModified : Date.now(),
+        updatetime: typeof props.lastUpdated === "number" ? props.lastUpdated : Date.now(),
+        checktime: Date.now(),
+        lastruntime: undefined,
+        nextruntime: undefined,
+      };
+
+      console.log(`migrate: add script ${script.name}`);
+
+      await scriptDAO.save(script);
+      const oldId = props.id;
+      const codeKey = typeof oldId === "number" || typeof oldId === "string" ? `code:${oldId}` : undefined;
+      const codeVal = codeKey ? all[codeKey] : undefined;
+      if (typeof codeVal === "string") {
+        console.log(`migrate: add code for script ${script.name}`);
+        await scriptCodeDAO.save({ uuid: script.uuid, code: codeVal });
+      } else {
+        console.log(`migrate: missing code for script ${script.name}`);
+      }
+
+      const valKey = typeof oldId === "number" || typeof oldId === "string" ? `val:${oldId}` : undefined;
+      const valObj = valKey ? all[valKey] : undefined;
+      if (valObj && typeof valObj === "object") {
+        const storageName = getStorageName(script);
+        await valueDAO.save(storageName, {
+          uuid: script.uuid,
+          storageName,
+          data: valObj,
+          createtime: Date.now(),
+          updatetime: 0,
+        });
+      }
+    }
+
+    await setMany({ [markerKey]: true });
+    // Give storage a moment to settle, then reload so all views see fresh cache
+    setTimeout(() => chrome.runtime.reload(), 500);
+    console.log("migration finished");
+  } catch (e: any) {
+    console.error(`migrage:error: ${e.message}`, e);
+  }
+}
+
 // 0.10.0重构,重命名字段,统一使用小峰驼
 function renameField() {
   db.version(16)
@@ -315,5 +475,7 @@ export default function migrate() {
     permission: "++id,scriptId,[scriptId+permission+permissionValue],createtime,updatetime",
   });
   // 使用小峰驼统一命名规范
-  return renameField();
+  renameField();
+  // 追加：从旧版 webextension 存储迁移至新存储结构
+  migrateFromOldWebextensionStorage();
 }
