@@ -1,4 +1,4 @@
 Ace Script
 =============
 
-Userscript manager based on [ScriptCat](https://github.com/scriptscat/scriptcat)
+Userscript manager based on [acescript](https://github.com/acestream/acestream)
