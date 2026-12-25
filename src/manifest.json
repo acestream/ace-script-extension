@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "__MSG_scriptcat__",
+  "name": "__MSG_acescript__",
   "version": "1.2.6",
   "author": "Ace Stream, CodFrm",
-  "description": "__MSG_scriptcat_description__",
+  "description": "__anextentionforuserscript_description__",
   "options_ui": {
     "page": "src/options.html",
     "open_in_tab": true
